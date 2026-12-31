@@ -18,6 +18,7 @@
 }
 
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html,body{margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -251,13 +252,13 @@ h1{
   text-wrap:balance;
 }
 
-.options{display:flex; flex-direction:column; gap:12px}
+.options{display:flex; flex-direction:column; gap:13px}
 
 .option{
   display:flex; align-items:center; gap:14px;
   width:100%;
   text-align:right;
-  padding:19px 18px;
+  padding:21px 18px;
   border-radius:20px;
   border:1px solid rgba(230,184,122,.14);
   background:linear-gradient(160deg, rgba(255,244,229,.062), rgba(255,244,229,.028));
@@ -344,10 +345,9 @@ h1{
   color:transparent;
   direction:ltr;
   unicode-bidi:isolate;
-  filter:drop-shadow(0 8px 24px rgba(230,184,122,.25));
+  animation:codeIn .7s cubic-bezier(.2,.7,.3,1) both;
 }
-.code span{display:inline-block; animation:letterIn .5s cubic-bezier(.2,.7,.3,1) both}
-@keyframes letterIn{from{opacity:0; transform:translateY(10px) scale(.94)} to{opacity:1; transform:none}}
+@keyframes codeIn{from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none}}
 
 .type-name{
   display:inline-block;
