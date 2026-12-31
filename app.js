@@ -52,7 +52,7 @@
     var q = QUESTIONS[i];
     index = i;
 
-    els.count.textContent = AR(i + 1) + ' / ' + AR(TOTAL);
+    els.count.textContent = 'السؤال ' + AR(i + 1) + ' من ' + AR(TOTAL);
     els.bar.style.width = ((i) / TOTAL * 100) + '%';
     els.qtext.textContent = q.q;
 
@@ -131,9 +131,7 @@
   function renderResult() {
     var res = score();
     var t = TYPES[res.code];
-    var letters = res.code.split('').map(function (ch, i) {
-      return '<span style="animation-delay:' + (0.08 + i * 0.09).toFixed(2) + 's">' + ch + '</span>';
-    }).join('');
+    var letters = res.code;
 
     var axesHTML = AXES.map(function (ax) {
       var p = res.per[ax.key];
@@ -173,17 +171,17 @@
         '<button class="btn primary" id="btn-share" type="button">شارك النتيجة</button>' +
         '<button class="btn ghost" id="btn-again" type="button">من الأول</button>' +
       '</div>' +
-      '<p class="result-foot">اختبار النمط · عربي مصري</p>';
+      '<p class="result-foot">اختبار النمط — عربي مصري</p>';
 
     show(els.result);
 
-    requestAnimationFrame(function () {
-      setTimeout(function () {
-        els.result.querySelectorAll('.axis-bar i').forEach(function (i) {
-          i.style.width = i.getAttribute('data-w') + '%';
-        });
-      }, 260);
-    });
+    var barsIn = function () {
+      els.result.querySelectorAll('.axis-bar i').forEach(function (i) {
+        i.style.width = i.getAttribute('data-w') + '%';
+      });
+    };
+    setTimeout(barsIn, 140);
+    setTimeout(barsIn, 800);
 
     document.getElementById('btn-again').addEventListener('click', restart);
     document.getElementById('btn-share').addEventListener('click', function () {
